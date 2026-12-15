@@ -1,0 +1,20 @@
+class Solution:
+    def findTargetSumWays(self, nums: List[int], target: int) -> int:
+        memo = defaultdict(int)
+
+        def dfs(i, total):
+            if (i, total) in memo:
+                return memo[(i,total)]
+            if i == len(nums) and total == target:
+                return 1
+            if i > len(nums) - 1:
+                return 0
+            
+
+            memo[(i,total)] = dfs(i+1, total + nums[i]) + dfs(i+1, total - nums[i]) 
+
+            return memo[(i,total)]
+
+        return dfs(0,0)
+
+            
